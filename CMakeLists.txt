@@ -28,7 +28,22 @@ add_executable(${PROJECT_NAME} main.cc)
 # target_link_libraries(${PROJECT_NAME} PRIVATE drogon)
 #
 # and comment out the following lines
+find_package(OpenSSL REQUIRED COMPONENTS SSL)
+
+if(TARGET OpenSSL::SSL)
+    message(STATUS "OpenSSL::SSL exists before loading Drogon")
+else()
+    message(FATAL_ERROR "OpenSSL was found, but OpenSSL::SSL was not created")
+endif()
+
 find_package(Drogon CONFIG REQUIRED)
+
+if(TARGET OpenSSL::SSL)
+    message(STATUS "OpenSSL::SSL exists after loading Drogon")
+else()
+    message(FATAL_ERROR "OpenSSL::SSL is missing after loading Drogon")
+endif()
+
 target_link_libraries(${PROJECT_NAME} PRIVATE Drogon::Drogon)
 
 # ##############################################################################

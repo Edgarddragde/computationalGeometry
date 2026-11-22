@@ -1,4 +1,17 @@
-#myCanvas {
-  background-color: blue;
-  border: 10px solid black;
+body, html{
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #f0f0f0;
+  cursor: crosshair;
+  width: 100%;
+  height: 100%;
 }
+
+canvas {
+  display: block;
+  background-color: blue;
+  height: 100vh;
+  width: 100vw;
+}
+

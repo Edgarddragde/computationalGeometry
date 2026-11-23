@@ -1,23 +1,51 @@
-const points = []
+const points = [];
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+const scale = 50;
+
+function worldToCanvas(x, y) {
+  const originX = canvas.clientWidth / 2;
+  const originY = canvas.clientHeight / 2;
+  return { x: originX + x * scale, y: originY - y * scale };
+}
+
+function canvasToWorld(x, y) {
+  const originX = canvas.clientWidth / 2;
+  const originY = canvas.clientHeight / 2;
+
+  return { x: (x - originX) / scale, y: (originY - y) / scale };
+}
+
 
 function drawPoint(x, y) {
-  const canvas = document.getElementById("myCanvas");
-  const ctx = canvas.getContext("2d");
+  const canvasPoint = worldToCanvas(x, y);
   ctx.beginPath();
-  ctx.arc(x, y, 3, 0, 2*Math.PI);
+  ctx.arc(canvasPoint.x, canvasPoint.y, 3, 0, 2*Math.PI);
   ctx.fillStyle = "red";
   ctx.fill();
+  console.log(canvasPoint);
+}
+
+function drawAxes() {
+  const originX = canvas.clientWidth / 2;
+  const originY = canvas.clientHeight / 2;
+
+  ctx.beginPath();
+  ctx.moveTo(0, originY);
+  ctx.lineTo(canvas.clientWidth, originY);
+  
+  ctx.moveTo(originX, 0);
+  ctx.lineTo(originX, canvas.clientHeight);
+  ctx.strokeStyle = "white";
+  ctx.lineWidth = 1;
   ctx.stroke();
 }
 
-function reDraw() {
-  const canvas = document.getElementById("myCanvas");
-  const ctx = canvas.getContext("2d");
-  if (!ctx) {
-    console.log("nothing to draw in");
-    return;
-  }
 
+function reDraw() {
+  ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+
+  drawAxes();
   for (let i = 0; i < points.length; i++) {
     drawPoint(points[i][0], points[i][1]);
   }
@@ -44,9 +72,14 @@ function resizeCanvas() {
 resizeCanvas();
 window.addEventListener("resize", resizeCanvas);
 document.addEventListener("click", function(event) {
-  console.log(event)
-  drawPoint(event.x, event.y);
-  points.push([event.x, event.y]);
+  const rect = canvas.getBoundingClientRect();
+  const canvasX = event.clientX - rect.left;
+  const canvasY = event.clientY - rect.top;
+  const point = canvasToWorld(canvasX, canvasY);
+
+  points.push([point.x, point.y]);
+  reDraw();
+  console.log("World point:", point);
 });
 
 

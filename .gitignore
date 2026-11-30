@@ -414,6 +414,7 @@ _pkginfo.txt
 *.appxbundle
 *.appxupload
 
+uploads
 # Visual Studio cache files
 # files ending in .cache can be ignored
 *.[Cc]ache
@@ -558,3 +559,16 @@ FodyWeavers.xsd
 *.tlog
 
 # End of https://www.toptal.com/developers/gitignore/api/intellij+all,visualstudio,visualstudiocode,cmake,c,c++
+
+# --- Project overrides (this is a pnpm monorepo, not a NuGet project) ---
+# Un-ignore our workspace source; the NuGet "**/[Pp]ackages/*" rule above
+# would otherwise swallow the entire packages/ tree.
+!packages/
+!packages/**
+# But keep build artifacts and deps out.
+packages/**/dist/
+packages/**/node_modules/
+# vue-tsc / tsc emit and build info should never be committed next to sources.
+packages/app/src/**/*.js
+packages/app/vite.config.js
+packages/**/*.tsbuildinfo

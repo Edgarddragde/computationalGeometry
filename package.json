@@ -1,0 +1,11 @@
+{
+  "name": "computational-geometry",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Visualize and compute geometry, step by step, at any speed.",
+  "scripts": {
+    "dev": "pnpm --filter @cg/app dev",
+    "build": "pnpm -r build",
+    "test": "pnpm --filter @cg/geometry-core test"
+  }
+}
